@@ -1,4 +1,6 @@
+#https://github.com/leonid1123/pk42-demoexam
 import sys
+from pathlib import Path
 import hashlib
 from db_manager import Db
 from baseWindow import BaseWindow
@@ -52,14 +54,19 @@ class MainWindow(QMainWindow):
             print(user_input_password_hash)
             if db_password == user_input_password_hash:
                 self.base_window = BaseWindow(self.user_role)
+                self.work_base.cur.close()
+                self.work_base.cnx.close()
                 self.base_window.show()
 
     def guest_login(self):
         self.base_window = BaseWindow(1)
+        self.work_base.cur.close()
+        self.work_base.cnx.close()
         self.base_window.show()
 
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)
+    app.setStyleSheet(Path('login.qss').read_text())
     window = MainWindow()
     sys.exit(app.exec())
